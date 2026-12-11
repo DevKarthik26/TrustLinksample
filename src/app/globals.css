@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-dark: #0A1C2F;
+  --color-primary-blue: #1E3A5F;
+  --color-accent-orange: #E67E22;
+  --color-accent-gold: #F39C12;
+  --color-gray-light: #EDF2F7;
+  --color-gray-mid: #CBD5E1;
+  --color-gray-dark: #2D3E50;
+  --color-white: #FFFFFF;
+  --color-black: #111827;
+
+  --background: #f8fafc;
+  --foreground: #1e2a41;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: var(--color-accent-orange);
+    color: var(--color-white);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .section {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-extrabold text-primary-dark relative inline-block mb-4;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute bottom-[-12px] left-0 w-[70px] h-1 bg-accent-orange rounded;
+  }
+
+  .section-sub {
+    @apply text-gray-dark text-lg mb-12;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent-orange text-white px-8 py-3 rounded-full font-bold text-base transition-all duration-300 shadow-md hover:bg-[#cf711f] hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent-orange focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-accent-orange text-accent-orange px-8 py-3 rounded-full font-bold text-base transition-all duration-300 hover:bg-accent-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-accent-orange focus:ring-offset-2;
+  }
+
+  .service-card {
+    @apply bg-white rounded-3xl p-6 shadow-[0_20px_30px_-12px_rgba(0,0,0,0.05)] border border-[#eef2f6] transition-all duration-300 text-center;
+  }
+
+  .service-card:hover {
+    @apply -translate-y-2 shadow-[0_25px_35px_-12px_rgba(0,0,0,0.1)];
+  }
+
+  .why-card {
+    @apply bg-white rounded-3xl p-8 text-center border border-[#eef2f6] transition-all duration-300;
+  }
+
+  .why-card:hover {
+    @apply -translate-y-2 shadow-[0_20px_30px_-12px_rgba(0,0,0,0.1)];
+  }
+
+  .value-item {
+    @apply inline-flex items-center gap-2 bg-gray-light px-5 py-2 rounded-full font-semibold text-sm;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-4 rounded-2xl border border-gray-mid text-gray-dark transition-all duration-200 focus:outline-none focus:border-accent-orange focus:ring-2 focus:ring-accent-orange/20;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
